@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="AI-Optimization.vcxproj" Id="cc2a609e-69ac-4018-9c11-b58a1eb561e3" />
+</Solution>
