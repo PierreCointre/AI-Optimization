@@ -10,73 +10,62 @@ using namespace std;
 class Instance
 {
     private:
-        string s_chemin;                        //Chemin du fichier de données
-        int i_Nombre_Jour;                      //Nombre de jours numéroté (id) de 0 à i_Nombre_Jour-1
-        int i_Nombre_Shift;                     //Nombre de shifts (=Quart de travail) numéroté (id) de 0 à i_Nombre_Shift-1
-        int i_Nombre_Personne;                  //Nombre de personnes (=Quart de travail) numéroté (id) de 0 à i_Nombre_Personne-1
+        string s_chemin;            //Chemin du fichier de données
+        int i_Nombre_Hotel;         //Nombre d'hotêls numéroté (id) de 0 à i_Nombre_Hotel-1
+        int i_Nombre_POI;           //Nombre de POIs numéroté (id) de 0 à i_Nombre_POI-1
+        int i_Nombre_Jour;          //Nombre de jours numéroté (id) de 0 à i_Nombre_Jour-1
         
-        class Shift
+        vector<float> v_f_Duree_Max_Voyage_Par_Jour; //Durée maxiamel d'une journée (heure arrivé - heure départ pour chaque jour)
+    
+        class POI
         {
         public:
-            int i_duree;                        //Durée en minute du shift
-            vector<int> v_Id_Shift_Suc_Interdit;//Ensemble des Ids de shifts qui ne peuvent pas succéder à ce shift
+            float f_coord_X;        //Coordonnée X
+            float f_coord_Y;        //Coordonnée Y
+            int i_score;            //Score du POI
+            float f_heure_ouverture;//Heure d'ouverture
+            float f_heure_fermeture;//Heure de fermeture
         };
-        vector<Shift> v_Shift;                   //L'ensemble des shifts
-
-        class Personne
+        vector<POI> v_POI;          //L'ensemble des POIs (Id = position dans le tableau)
+        
+        int i_Id_Hotel_Depart;      //Id de l'hôtel de départ
+        int i_Id_Hotel_Arrivee;     //Id de l'hôtel d'arrivée
+        class Hotel
         {
         public:
-            int i_Duree_total_Max;              //Durée maximale de travail sur la période
-            int i_Duree_total_Min;              //Durée minimale de travail sur la période
-            int i_Nbre_Shift_Consecutif_Max;    //Nombre de shifts consécutifs maximum assignable
-            int i_Nbre_Shift_Consecutif_Min;    //Nombre de shifts consécutifs minimum assignable
-            int i_Nbre_Jour_OFF_Consecutif_Min; //Nombre de jours OFF consécutifs minimum
-            int i_Nbre_WE_Max;                  //Nombre de WE (samedi ou/et dimanche) de travail maximal (Ids des samedis : 5, 12, 19, ... et Ids des dimanche : 6, 13, 20, ...)
-            vector<int> v_Nbre_Max_Chaque_Shift;//Nombre maximal de shifts (par type). La taille du tableau est donc de i_Nombre_Shift.
-            vector<int> v_Id_Jour_Conges;       //L'ensemble Ids jours où la personne est en congés.
+            float f_coord_X;        //Coordonnée X
+            float f_coord_Y;        //Coordonnée Y
         };
-        vector<Personne> v_Personne;               //L'ensemble des personnes
+        vector<Hotel> v_Hotel;      //L'ensemble des hôtels
     
-    vector<vector<vector<int>>> v_v_v_Poids_Affectation_Pers_Jour_Shift;// v_v_v_Poids_Affectation_Pers_Jour_Shift[p][j]][s] : Poids pour chaque préférence d’une personne p à vouloir un shift s à un jour donné j
-    vector<vector<vector<int>>> v_v_v_Poids_Refus_Pers_Jour_Shift;      // v_v_v_Poids_Refus_Pers_Jour_Shift[p][j]][s] : Poids pour chaque préférence d’une personne p à NE PAS vouloir un shift s à un jour donné j
+        vector<vector<float>> v_v_f_distances; // Matrice symétrique de distance (Hotel puis POI)
     
-    vector<vector<int>> v_v_Nbre_Personne_Requis_Jour_Shift;   //Nombre cible de personne requise pour  chaque jour j et chaque shift s : v_v_Nbre_Personne_Requis[j][s]
-    
-    vector<vector<int>> v_v_Poids_Personne_En_Plus_Jour_Shift; //Poids pour chaque personne travaillant en plus sur un jour j et un shift s donnés : v_v_Poids_Personne_En_Plus[j][s]
-    vector<vector<int>> v_v_Poids_Personne_En_Moins_Jour_Shift;//Poids pour chaque personne manquante sur un jour j et un shift s donnés : v_v_Poids_Personne_En_Moins[j][s]
-     
     public:
     /* Constructeurs et destructeur  */
         Instance();
         virtual ~Instance();
     
     /* Instancie les données (écrase les données précédentes), retourne VRAI si chargement correct, FAUX sinon */
-        bool chargement_Instance(string s_chemin);
+        bool chargement_Instance(string s_chemin) ;
         
     /* LES Getters */
         string get_chemin(void);
-        int get_Nombre_Personne(void);
-        int get_Nombre_Shift(void);
+        int get_Nombre_Hotel(void);
+        int get_Nombre_POI(void);
         int get_Nombre_Jour(void);
-        int get_Shift_Duree(int i_Id_Shift) ;
-        vector<int> get_vector_Shift_Suc_Interdit(int i_Id_Shift) ;
-        int get_Personne_Duree_total_Max(int i_Id_Personne) ;
-        int get_Personne_Duree_total_Min(int i_Id_Personne) ;
-        int get_Personne_Nbre_Shift_Consecutif_Max(int i_Id_Personne) ;
-        int get_Personne_Nbre_Shift_Consecutif_Min(int i_Id_Personne) ;
-        int get_Personne_Jour_OFF_Consecutif_Min(int i_Id_Personne) ;
-        int get_Personne_Nbre_WE_Max(int i_Id_Personne) ;
-        int get_Personne_Shift_Nbre_Max(int i_Id_Personne, int i_Id_Shift) ;
-        vector<int> get_vector_Personne_Id_Jour_Conges(int i_Id_Personne) ;
-        int get_Poids_Affectation_Pers_Jour_Shift(int i_Id_Personne, int i_Id_Jour, int i_Id_Shift) ;
-        int get_Poids_Refus_Pers_Jour_Shift(int i_Id_Personne, int i_Id_Jour, int i_Id_Shift) ;
-        int get_Nbre_Personne_Requis_Jour_Shift(int i_Id_Jour, int i_Id_Shift) ;
-        int get_Poids_Personne_En_Plus_Jour_Shift(int i_Id_Jour, int i_Id_Shift) ;
-        int get_Poids_Personne_En_Moins_Jour_Shift(int i_Id_Jour, int i_Id_Shift) ;
-    
-    /* Fonction peut-être utile */
-    bool is_possible_Shift_Succede(int i_Id_Shift, int i_Id_Shift_Successeur) ;
-    bool is_Available_Personne_Jour(int i_Id_Personne, int i_Id_Jour) ;
+        float get_POI_Duree_Max_Voyage(int i_Id_jour) ;
+        float get_POI_Coord_X(int i_Id_POI) ;
+        float get_POI_Coord_Y(int i_Id_POI) ;
+        int get_POI_Score(int i_Id_POI) ;
+        float get_POI_Heure_ouverture(int i_Id_POI) ;
+        float get_POI_Heure_fermeture(int i_Id_POI) ;
+        int get_Id_Hotel_depart(void);
+        int get_Id_Hotel_Arrivee(void);
+        float get_Hotel_Coord_X(int i_Id_Hotel) ;
+        float get_Hotel_Coord_Y(int i_Id_Hotel) ;
+        float get_distance_Hotel_POI(int i_Id_Hotel ,int i_Id_POI) ;
+        float get_distance_POI_POI(int i_Id_POI1 ,int i_Id_POI2) ;
+        float get_distance_Hotel_Hotel(int i_Id_Hotel1,int i_Id_Hotel2) ;
 };
 
 

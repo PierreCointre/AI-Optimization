@@ -1,5 +1,3 @@
-Inst8.txt
-
 Inst1.txt
 Inst2.txt
 Inst3.txt
@@ -18,3 +16,12 @@ Inst15.txt
 Inst16.txt
 Inst17.txt
 Inst18.txt
+Inst19.txt
+Inst20.txt
+Inst21.txt
+Inst22.txt
+Inst23.txt
+Inst24.txt
+Inst25.txt
+Inst26.txt
+Inst27.txt

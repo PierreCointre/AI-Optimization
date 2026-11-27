@@ -1,4 +1,4 @@
-#define CHEMIN_DOSSIER_DONNEES ".....CEMIN DONNEES....../"
+#define CHEMIN_DOSSIER_DONNEES "/........CHEMIN DONNEES....../"
 #define NOM_FICHIER_LISTE_FICHIER_DONNEES "data.txt"
 #define NOM_FICHIER_LISTE_SORTIE "sortie.txt"
 
@@ -12,9 +12,10 @@
 using namespace std;
 
 int Resolution(Instance * instance);
+ 
 
 int main(int argc, const char * argv[])
-{
+{ 
     try
     {
         string s_tmp;
@@ -81,53 +82,19 @@ int Resolution(Instance * instance)
 {
     int i_val_Retour_Fct_obj=0;
     Solution * uneSolution = new Solution();
-    
-/* EXEMPLE D UNE SOLUTION POUR L'INSTANCE 8 : */
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={-1,1,3,-1,-1,-1,-1,-1,1,1,3,3,-1,-1,1,1,3,-1,-1,1,1,1,1,1,-1,-1,1,3});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={3,3,3,-1,-1,0,0,2,2,-1,-1,0,0,2,-1,-1,0,0,3,-1,-1,-1,0,2,3,3,-1,-1});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={3,3,-1,-1,3,3,3,3,3,-1,-1,-1,-1,-1,0,0,0,3,3,-1,-1,0,3,-1,-1,0,0,0});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={-1,-1,-1,4,4,4,4,-1,-1,2,3,-1,-1,-1,1,2,1,1,3,-1,-1,1,3,-1,-1,1,1,2});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={-1,-1,-1,0,0,-1,-1,3,3,3,3,3,-1,-1,3,3,-1,-1,-1,3,3,3,4,4,-1,-1,4,4});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={3,-1,-1,-1,4,4,4,4,4,-1,-1,-1,1,1,1,1,1,-1,-1,-1,-1,3,3,3,3,3,-1,-1});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={0,-1,-1,-1,2,2,2,2,4,-1,-1,-1,2,2,2,-1,-1,3,3,-1,-1,3,3,3,3,3,-1,-1});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={-1,1,1,1,2,-1,-1,1,1,-1,-1,-1,2,1,2,-1,-1,1,1,-1,-1,2,1,2,-1,-1,2,1});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={-1,0,1,1,1,-1,-1,-1,0,0,0,4,-1,-1,-1,0,0,-1,-1,1,1,-1,-1,-1,0,1,1,1});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={3,3,4,-1,-1,1,1,1,-1,-1,1,1,-1,-1,4,4,4,-1,-1,1,3,3,-1,-1,1,4,-1,-1});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={-1,1,1,-1,-1,-1,-1,-1,1,1,1,1,-1,-1,-1,-1,4,4,4,4,4,-1,-1,1,1,1,1,1});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={2,4,4,-1,-1,-1,-1,-1,-1,0,0,0,-1,-1,0,0,0,-1,-1,2,2,2,2,2,-1,-1,1,1});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={0,3,3,-1,-1,-1,-1,0,0,3,-1,-1,3,3,3,3,3,-1,-1,0,0,0,0,1,-1,-1,-1,-1});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={-1,-1,3,3,3,3,3,-1,-1,3,3,3,-1,-1,3,3,3,3,-1,-1,-1,-1,-1,-1,3,3,3,3});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={3,3,3,3,3,-1,-1,-1,-1,0,0,2,2,2,-1,-1,0,0,2,-1,-1,2,2,2,-1,-1,0,0});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={4,-1,-1,3,3,-1,-1,-1,2,3,4,-1,-1,-1,0,0,2,-1,-1,1,1,1,1,2,-1,-1,0,0});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={0,0,0,0,0,-1,-1,0,0,0,-1,-1,3,3,3,3,3,-1,-1,-1,-1,-1,0,3,-1,-1,0,0});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={1,2,2,2,-1,-1,-1,0,0,-1,-1,0,1,2,1,1,-1,-1,0,0,0,0,1,-1,-1,-1,-1,-1});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={2,2,2,-1,-1,3,3,3,3,-1,-1,-1,2,1,1,1,1,-1,-1,-1,-1,1,2,3,3,4,-1,-1});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={-1,2,2,-1,-1,2,2,-1,-1,-1,2,2,3,3,3,-1,-1,2,2,-1,-1,3,3,3,3,3,-1,-1});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={-1,-1,-1,3,3,-1,-1,3,3,3,3,3,-1,-1,-1,-1,2,2,2,2,2,-1,-1,-1,0,0,2,2});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={2,-1,-1,3,3,3,3,3,-1,-1,1,1,-1,-1,2,2,2,2,1,-1,-1,2,2,-1,-1,2,3,3});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={-1,-1,0,4,4,4,4,-1,-1,-1,-1,-1,1,1,1,2,4,-1,-1,-1,-1,2,1,2,2,1,-1,-1});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={0,0,1,1,-1,-1,-1,0,0,0,-1,-1,0,0,-1,-1,0,0,0,0,1,-1,-1,-1,0,0,-1,-1});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={-1,2,3,3,-1,-1,-1,1,2,1,1,-1,-1,-1,0,1,-1,-1,0,2,2,3,-1,-1,0,2,3,3});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={3,-1,-1,-1,-1,2,1,2,3,4,-1,-1,-1,-1,0,0,0,0,0,-1,-1,3,4,-1,-1,2,1,1});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={1,1,-1,-1,1,1,1,-1,-1,1,1,1,1,3,-1,-1,1,1,1,-1,-1,-1,1,1,1,3,-1,-1});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={-1,0,0,0,0,-1,-1,4,4,-1,-1,2,2,4,-1,-1,2,2,2,2,2,-1,-1,1,2,-1,-1,-1});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={1,4,-1,-1,-1,0,0,0,0,1,-1,-1,-1,-1,3,3,-1,-1,1,4,4,-1,-1,0,0,1,-1,-1});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={-1,-1,2,2,2,-1,-1,-1,0,2,2,2,-1,-1,3,3,-1,-1,0,0,0,0,0,-1,-1,0,0,0});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={-1,1,1,3,-1,-1,-1,1,1,2,3,-1,-1,-1,-1,-1,3,3,3,3,3,-1,-1,2,2,2,2,2});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={-1,-1,0,0,0,-1,-1,-1,0,0,2,3,-1,-1,2,2,-1,-1,2,2,2,2,2,-1,-1,0,0,0});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={0,0,0,0,0,-1,-1,-1,-1,-1,0,0,0,0,0,-1,-1,0,0,0,0,-1,-1,0,0,0,-1,-1});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={0,-1,-1,2,2,3,3,3,-1,-1,2,2,-1,-1,2,2,-1,-1,0,0,0,0,3,-1,-1,-1,-1,-1});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={0,-1,-1,1,1,-1,-1,0,4,-1,-1,0,3,3,-1,-1,3,3,3,3,3,-1,-1,3,3,3,-1,-1});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={2,-1,-1,-1,-1,1,2,1,2,-1,-1,0,3,3,-1,-1,0,1,3,-1,-1,4,4,4,4,-1,-1,-1});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={3,3,-1,-1,1,1,1,2,2,-1,-1,-1,-1,-1,0,0,3,3,-1,-1,-1,-1,-1,-1,0,0,2,1});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={2,2,-1,-1,1,1,1,2,1,-1,-1,1,1,1,4,-1,-1,1,1,-1,-1,1,2,-1,-1,-1,-1,-1});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={-1,-1,0,0,0,0,0,-1,-1,-1,0,0,-1,-1,0,0,0,0,4,-1,-1,-1,0,0,-1,-1,0,0});
-    uneSolution->v_v_IdShift_Par_Personne_et_Jour.push_back(vector<int> ()={2,2,2,-1,-1,0,1,-1,-1,-1,2,3,3,3,-1,-1,2,2,1,-1,-1,0,0,0,0,2,-1,-1});
-    
-    uneSolution->i_valeur_fonction_objectif=4631;
- /* * * * * * * * * * * * */
-    
-    
+    vector<int> v_i_tmp ;
+
+/*INITIALISATION D'UN SOLUTION EN DUR POUR L'INSTANCE 1*/
+    v_i_tmp.clear();
+    uneSolution->v_Id_Hotel_Intermedaire.push_back(2);
+    uneSolution->v_Date_Depart.push_back(0.0);
+    uneSolution->v_Date_Depart.push_back(0.0);
+    v_i_tmp ={0, 2, 5, 9, 14, 21, 28, 20, 27, 35, 42, 36, 29, 22, 30, 31};
+    uneSolution->v_v_Sequence_Id_Par_Jour.push_back(v_i_tmp);
+    v_i_tmp ={24, 32, 40, 33, 25, 19, 26, 34, 41, 47, 52, 56, 59, 61};
+    uneSolution->v_v_Sequence_Id_Par_Jour.push_back(v_i_tmp);
+    uneSolution->i_valeur_fonction_objectif=816;
+/* */
     
     uneSolution->Verification_Solution(instance);
     
