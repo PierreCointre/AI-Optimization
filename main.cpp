@@ -8,6 +8,7 @@
 #include <algorithm>
 #include "Instance.hpp"
 #include "Solution.hpp"
+#include "heuristique.hpp"
 
 using namespace std;
 
@@ -47,7 +48,7 @@ int main(int argc, const char * argv[])
                     
                     instance->chargement_Instance(s_chemin);
                     chrono_start = chrono::system_clock::now();
-                    i_best_solution_score=Resolution(instance);
+                    i_best_solution_score= Resolution(instance);
                     cout<< " Fin de résolution de "<<s_tmp<<endl;
                     chrono_end = chrono::system_clock::now();
                     elapsed=chrono_end-chrono_start;
@@ -84,17 +85,7 @@ int Resolution(Instance * instance)
     Solution * uneSolution = new Solution();
     vector<int> v_i_tmp ;
 
-/*INITIALISATION D'UN SOLUTION EN DUR POUR L'INSTANCE 1*/
-    v_i_tmp.clear();
-    uneSolution->v_Id_Hotel_Intermedaire.push_back(2);
-    uneSolution->v_Date_Depart.push_back(0.0);
-    uneSolution->v_Date_Depart.push_back(0.0);
-    v_i_tmp ={0, 2, 5, 9, 14, 21, 28, 20, 27, 35, 42, 36, 29, 22, 30, 31};
-    uneSolution->v_v_Sequence_Id_Par_Jour.push_back(v_i_tmp);
-    v_i_tmp ={24, 32, 40, 33, 25, 19, 26, 34, 41, 47, 52, 56, 59, 61};
-    uneSolution->v_v_Sequence_Id_Par_Jour.push_back(v_i_tmp);
-    uneSolution->i_valeur_fonction_objectif=816;
-/* */
+    Resoudre_Heuristique(instance);
     
     uneSolution->Verification_Solution(instance);
     
