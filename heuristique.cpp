@@ -6,4 +6,5 @@
 using namespace std;
 
 Solution* Resoudre_Heuristique(Instance* instance) {
+
 }
