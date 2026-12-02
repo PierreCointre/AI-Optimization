@@ -20,15 +20,14 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="heuristique.cpp" />
+    <ClCompile Include="heuristique2.cpp" />
     <ClCompile Include="Instance.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Solution.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="heuristique.hpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-      </ExcludedFromBuild>
-    </ClInclude>
+    <ClInclude Include="heuristique.hpp" />
+    <ClInclude Include="heuristique2.hpp" />
     <ClInclude Include="Instance.hpp" />
     <ClInclude Include="Solution.hpp" />
   </ItemGroup>
