@@ -25,7 +25,10 @@
     <ClCompile Include="Solution.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="heuristique.hpp" />
+    <ClInclude Include="heuristique.hpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ExcludedFromBuild>
+    </ClInclude>
     <ClInclude Include="Instance.hpp" />
     <ClInclude Include="Solution.hpp" />
   </ItemGroup>
