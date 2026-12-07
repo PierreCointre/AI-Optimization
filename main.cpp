@@ -79,17 +79,13 @@ int main(int argc, const char * argv[])
     return 0;
 }
 
-int Resolution(Instance * instance)
+int Resolution(Instance* instance)
 {
-    int i_val_Retour_Fct_obj=0;
-    Solution * uneSolution = new Solution();
-    vector<int> v_i_tmp ;
+    Solution* uneSolution = Resoudre_Heuristique(instance);
 
-    Resoudre_Heuristique(instance);
-    
     uneSolution->Verification_Solution(instance);
-    
-    i_val_Retour_Fct_obj=uneSolution->i_valeur_fonction_objectif;
+
+    int i_val_Retour_Fct_obj = uneSolution->i_valeur_fonction_objectif;
     delete uneSolution;
     return i_val_Retour_Fct_obj;
 }
