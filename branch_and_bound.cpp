@@ -2,7 +2,6 @@
 
 void BranchAndBound::explorer(int jour, int lieu_id, TypeLieu type_actuel, float heure_actuelle, int score_actuel) {
 	int score_max_restant = 0;
-	int temps_restant = 0;
 
 	for (size_t cpt = 0; cpt < poi_visite.size(); cpt++) {
 		if (!poi_visite[cpt]) {
@@ -67,7 +66,6 @@ void BranchAndBound::explorer(int jour, int lieu_id, TypeLieu type_actuel, float
 		}
 	}
 	
-	// --- ÉTAPE 4 : Clôturer la journée en rentrant à un hôtel ---
 	vector<int> liste_hotel;
 	if (jour == inst.get_Nombre_Jour() - 1) {
 		liste_hotel.push_back(inst.get_Id_Hotel_Arrivee());
