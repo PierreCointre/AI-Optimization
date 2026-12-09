@@ -16,7 +16,7 @@ class BranchAndBound {
 private:
     Instance& inst;
     int meilleur_score = -1;
-    std::vector<std::vector<Etape>> meilleur_itineraire; // Un vecteur d'étapes par jour
+    std::vector<std::vector<Etape>> meilleur_itineraire;
 
     std::vector<bool> poi_visite;
     std::vector<std::vector<Etape>> itineraire_actuel;
