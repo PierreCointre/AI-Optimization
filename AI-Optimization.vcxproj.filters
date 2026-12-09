@@ -27,7 +27,7 @@
     <ClCompile Include="heuristique.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClCompile Include="branch&amp;bound.cpp">
+    <ClCompile Include="branch_and_bound.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
   </ItemGroup>
@@ -41,7 +41,7 @@
     <ClInclude Include="heuristique.hpp">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
-    <ClInclude Include="branch&amp;bound.hpp">
+    <ClInclude Include="branch_and_bound.hpp">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
   </ItemGroup>
