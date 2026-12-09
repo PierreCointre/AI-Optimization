@@ -19,12 +19,14 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="branch&amp;bound.cpp" />
     <ClCompile Include="heuristique.cpp" />
     <ClCompile Include="Instance.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Solution.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="branch&amp;bound.hpp" />
     <ClInclude Include="heuristique.hpp" />
     <ClInclude Include="Instance.hpp" />
     <ClInclude Include="Solution.hpp" />
