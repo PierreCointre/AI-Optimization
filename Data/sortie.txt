@@ -1,168 +1,28 @@
- Fichier données	 Tps de résolution 	 Best solution
-./Data/Inst1.txt	0.0007043	816
-./Data/Inst2.txt	0.0153945	816
-./Data/Inst3.txt	0.0174729	816
-./Data/Inst4.txt	0.0233655	816
-./Data/Inst5.txt	0.0144305	816
-./Data/Inst6.txt	0.0279689	816
-./Data/Inst7.txt	0.0253936	816
-./Data/Inst8.txt	0.0287784	816
-./Data/Inst9.txt	0.0233448	816
-./Data/Inst10.txt	0.0256027	816
-./Data/Inst11.txt	0.0230535	816
-./Data/Inst12.txt	0.0284006	816
-./Data/Inst13.txt	0.0310054	816
-./Data/Inst14.txt	0.0304892	816
-./Data/Inst15.txt	0.0293976	816
-./Data/Inst16.txt	0.037278	816
-./Data/Inst17.txt	0.0352845	816
-./Data/Inst18.txt	0.0331687	816
-./Data/Inst19.txt	0.0337038	816
-./Data/Inst20.txt	0.0321117	816
-./Data/Inst21.txt	0.031602	816
-./Data/Inst22.txt	0.0316131	816
-./Data/Inst23.txt	0.0329065	816
-./Data/Inst24.txt	0.0365063	816
-./Data/Inst25.txt	0.0362139	816
-./Data/Inst26.txt	0.0342328	816
-./Data/Inst27.txt	0.0363455	816
- Fichier données	 Tps de résolution 	 Best solution
-./Data/Inst1.txt	0.0040051	0
-./Data/Inst2.txt	0.0008779	0
-./Data/Inst3.txt	0.0012114	0
-./Data/Inst4.txt	0.0007829	0
-./Data/Inst5.txt	0.0009301	0
-./Data/Inst6.txt	0.000726	0
-./Data/Inst7.txt	0.0011681	0
-./Data/Inst8.txt	0.0011777	0
-./Data/Inst9.txt	0.0011074	0
-./Data/Inst10.txt	0.0012259	0
-./Data/Inst11.txt	0.0009015	0
-./Data/Inst12.txt	0.0011651	0
-./Data/Inst13.txt	0.0015479	0
-./Data/Inst14.txt	0.0012199	0
-./Data/Inst15.txt	0.0014811	0
-./Data/Inst16.txt	0.0009254	0
-./Data/Inst17.txt	0.0010047	0
-./Data/Inst18.txt	0.0010502	0
-./Data/Inst19.txt	0.0016125	0
-./Data/Inst20.txt	0.0008765	0
-./Data/Inst21.txt	0.0009301	0
-./Data/Inst22.txt	0.0012987	0
-./Data/Inst23.txt	0.0008099	0
-./Data/Inst24.txt	0.0011395	0
-./Data/Inst25.txt	0.0009854	0
-./Data/Inst26.txt	0.0009441	0
-./Data/Inst27.txt	0.0010555	0
- Fichier données	 Tps de résolution 	 Best solution
-./Data/Inst1.txt	0.0023487	0
-./Data/Inst2.txt	0.0019665	0
-./Data/Inst3.txt	0.0028655	0
-./Data/Inst4.txt	0.0024694	0
-./Data/Inst5.txt	0.0032898	0
-./Data/Inst6.txt	0.0041857	0
-./Data/Inst7.txt	0.0041863	0
-./Data/Inst8.txt	0.0034127	0
-./Data/Inst9.txt	0.0029077	0
-./Data/Inst10.txt	0.0030022	0
-./Data/Inst11.txt	0.0037193	0
-./Data/Inst12.txt	0.0028963	0
-./Data/Inst13.txt	0.0018457	0
-./Data/Inst14.txt	0.0016892	0
-./Data/Inst15.txt	0.0023535	0
-./Data/Inst16.txt	0.0027499	0
-./Data/Inst17.txt	0.0022698	0
-./Data/Inst18.txt	0.0031821	0
-./Data/Inst19.txt	0.0035148	0
-./Data/Inst20.txt	0.0038392	0
-./Data/Inst21.txt	0.0037954	0
-./Data/Inst22.txt	0.0046819	0
-./Data/Inst23.txt	0.0051567	0
-./Data/Inst24.txt	0.0065394	0
-./Data/Inst25.txt	0.0073858	0
-./Data/Inst26.txt	0.0062106	0
-./Data/Inst27.txt	0.0079824	0
- Fichier données	 Tps de résolution 	 Best solution
-./Data/Inst1.txt	0.0019286	438
-./Data/Inst2.txt	0.0013588	126
-./Data/Inst3.txt	0.002045	486
-./Data/Inst4.txt	0.0023297	444
-./Data/Inst5.txt	0.0020324	438
-./Data/Inst6.txt	0.0024753	642
-./Data/Inst7.txt	0.0026754	630
-./Data/Inst8.txt	0.0027384	624
-./Data/Inst9.txt	0.0022439	354
-./Data/Inst10.txt	0.0022813	432
-./Data/Inst11.txt	0.0026217	462
-./Data/Inst12.txt	0.0019933	465
-./Data/Inst13.txt	0.002446	88
-./Data/Inst14.txt	0.0013083	24
-./Data/Inst15.txt	0.0012632	97
-./Data/Inst16.txt	0.0025619	157
-./Data/Inst17.txt	0.0023048	93
-./Data/Inst18.txt	0.0027814	165
-./Data/Inst19.txt	0.0033064	284
-./Data/Inst20.txt	0.004028	315
-./Data/Inst21.txt	0.0036681	327
-./Data/Inst22.txt	0.0041747	364
-./Data/Inst23.txt	0.0044957	452
-./Data/Inst24.txt	0.0058812	663
-./Data/Inst25.txt	0.0066743	629
-./Data/Inst26.txt	0.0064047	565
-./Data/Inst27.txt	0.0072343	804
- Fichier données	 Tps de résolution 	 Best solution
-./Data/Inst1.txt	0.0019023	402
-./Data/Inst2.txt	0.0014595	126
-./Data/Inst3.txt	0.0024296	474
-./Data/Inst4.txt	0.0025136	444
-./Data/Inst5.txt	0.0026606	504
-./Data/Inst6.txt	0.002907	546
-./Data/Inst7.txt	0.0051449	612
-./Data/Inst8.txt	0.0042438	798
-./Data/Inst9.txt	0.0039917	726
-./Data/Inst10.txt	0.0039958	732
-./Data/Inst11.txt	0.0039689	738
-./Data/Inst12.txt	0.0040401	760
-./Data/Inst13.txt	0.002338	88
-./Data/Inst14.txt	0.0018473	24
-./Data/Inst15.txt	0.0012429	51
-./Data/Inst16.txt	0.0033418	157
-./Data/Inst17.txt	0.0029667	82
-./Data/Inst18.txt	0.0055562	226
-./Data/Inst19.txt	0.0032883	165
-./Data/Inst20.txt	0.0044129	315
-./Data/Inst21.txt	0.0046931	327
-./Data/Inst22.txt	0.0052048	338
-./Data/Inst23.txt	0.0065858	413
-./Data/Inst24.txt	0.0041386	275
-./Data/Inst25.txt	0.0072227	418
-./Data/Inst26.txt	0.006469	412
-./Data/Inst27.txt	0.0093734	681
- Fichier données	 Tps de résolution 	 Best solution
-./Data/Inst1.txt	0.0019467	402
-./Data/Inst2.txt	0.001389	126
-./Data/Inst3.txt	0.0023789	474
-./Data/Inst4.txt	0.0022935	444
-./Data/Inst5.txt	0.0025585	504
-./Data/Inst6.txt	0.0025195	546
-./Data/Inst7.txt	0.0034954	612
-./Data/Inst8.txt	0.004241	798
-./Data/Inst9.txt	0.004216	726
-./Data/Inst10.txt	0.0043859	732
-./Data/Inst11.txt	0.0040159	738
-./Data/Inst12.txt	0.0043964	760
-./Data/Inst13.txt	0.003547	88
-./Data/Inst14.txt	0.0022761	24
-./Data/Inst15.txt	0.0012547	51
-./Data/Inst16.txt	0.0038358	157
-./Data/Inst17.txt	0.0035241	82
-./Data/Inst18.txt	0.0044279	226
-./Data/Inst19.txt	0.0031128	165
-./Data/Inst20.txt	0.0045503	315
-./Data/Inst21.txt	0.004656	327
-./Data/Inst22.txt	0.0059347	338
-./Data/Inst23.txt	0.0050657	413
-./Data/Inst24.txt	0.0061512	275
-./Data/Inst25.txt	0.0061654	418
-./Data/Inst26.txt	0.0086916	412
-./Data/Inst27.txt	0.0092491	681
+Fichier donnees	Tps de resolution	Score obtenu	Solution optimale	Gap (%)
+./Data/Inst1.txt	0.002077	402	816	50.74%
+./Data/Inst2.txt	0.0014	126	900	86.00%
+./Data/Inst3.txt	0.0027	474	1062	55.37%
+./Data/Inst4.txt	0.0026	504	1062	52.54%
+./Data/Inst5.txt	0.0027	444	1116	60.22%
+./Data/Inst6.txt	0.0022	276	1236	77.67%
+./Data/Inst7.txt	0.0027	318	1236	74.27%
+./Data/Inst8.txt	0.0034	462	1236	62.62%
+./Data/Inst9.txt	0.0032	342	1284	73.36%
+./Data/Inst10.txt	0.0035	420	1284	67.29%
+./Data/Inst11.txt	0.0038	390	1284	69.63%
+./Data/Inst12.txt	0.0031	330	1670	80.24%
+./Data/Inst13.txt	0.0017	131	173	24.28%
+./Data/Inst14.txt	0.0016	205	241	14.94%
+./Data/Inst15.txt	0.0012	51	367	86.10%
+./Data/Inst16.txt	0.002	79	412	80.83%
+./Data/Inst17.txt	0.0018	76	412	81.55%
+./Data/Inst18.txt	0.0023	215	504	57.34%
+./Data/Inst19.txt	0.0028	187	504	62.90%
+./Data/Inst20.txt	0.0025	105	504	79.17%
+./Data/Inst21.txt	0.0024	117	590	80.17%
+./Data/Inst22.txt	0.0051	302	1114	72.89%
+./Data/Inst23.txt	0.0047	323	1164	72.25%
+./Data/Inst24.txt	0.0064	396	1234	67.91%
+./Data/Inst25.txt	0.0057	349	1234	71.72%
+./Data/Inst26.txt	0.0059	369	1261	70.74%
+./Data/Inst27.txt	0.0078	468	1306	64.17%
