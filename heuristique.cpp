@@ -1,7 +1,5 @@
 #include "heuristique.hpp"
-#include <vector>
-#include <limits>
-#include <algorithm>
+
 
 using namespace std;
 
@@ -185,7 +183,6 @@ float evaluer_jour(Instance* instance, int d, int hotel_depart, int hotel_arrive
             return -1.0f;
         }
     }
-
     // On inclut le temps pour rentrer à hotel_arrivee
     heure += instance->get_distance_Hotel_POI(hotel_arrivee, sequence_pois.back());
 
@@ -195,3 +192,171 @@ float evaluer_jour(Instance* instance, int d, int hotel_depart, int hotel_arrive
     }
     return heure;
 }
+
+void Two_optSwap(vector<int>& sequence_pois, int i, int j) {
+    if (i < 0 || j >= sequence_pois.size()) {
+        return;
+    }
+    while (i < j) {
+            swap(sequence_pois[i], sequence_pois[j]);
+            i++; j--;
+    }
+}
+
+bool insertion_gloutonne(Solution* sol, Instance* instance, vector<bool>& est_visite, float alpha, mt19937& gen) {
+    bool a_insere = false;
+    while (true) {
+        vector<CandidatPourInsertion> candidats;
+        int h_dep, h_arr;
+        for (int d = 0; d < instance->get_Nombre_Jour(); d++) {
+            if (d == 0) {
+                h_dep = instance->get_Id_Hotel_depart();
+            }
+            else {
+                h_dep = sol->v_Id_Hotel_Intermedaire[d - 1];
+            }
+            if (d == instance->get_Nombre_Jour() - 1) {
+                h_arr = instance->get_Id_Hotel_Arrivee();
+            }
+            else {
+                h_arr = sol->v_Id_Hotel_Intermedaire[d];
+            }
+            vector<int>& seq = sol->v_v_Sequence_Id_Par_Jour[d];
+            float duree_avant = evaluer_jour(instance, d, h_dep, h_arr, seq);
+            if (duree_avant < 0.0f) {
+                continue;
+            }
+            for (int p = 0; p < instance->get_Nombre_POI(); p++) {
+                if (est_visite[p]) {
+                    continue;
+                }
+                for (size_t pos = 0; pos <= seq.size(); pos++) {
+                    seq.insert(seq.begin() + pos, p);
+                    float duree_apres = evaluer_jour(instance, d, h_dep, h_arr, seq);
+                    seq.erase(seq.begin() + pos);
+                    if (duree_apres >= 0.0f) {
+                        float dt = max(0.0f, duree_apres - duree_avant);
+                        float interet = instance->get_POI_Score(p) / max(1.0f, dt);
+                        candidats.push_back(CandidatPourInsertion{ p, d, pos, interet });
+                    }
+                }
+            }
+        }
+        if (candidats.empty()) {
+            break;
+        }
+        float c_min = numeric_limits<float>::infinity(), c_max = -numeric_limits<float>::infinity();
+        float seuil;
+        for (const auto& candidat : candidats) {
+            if (candidat.interet < c_min) {
+                c_min = candidat.interet;
+            }
+            if (candidat.interet > c_max) {
+                c_max = candidat.interet;
+            }
+        }
+        if (alpha == 0) {
+            seuil = c_max;
+        }
+        else if (alpha == 1) {
+            seuil = c_min;
+        }
+        else {
+            seuil = c_max - alpha * (c_max - c_min);
+        }
+        vector<CandidatPourInsertion> rcl;
+        for (const auto& candidat : candidats) {
+            if (candidat.interet >= seuil - 1e-4f) {
+                rcl.push_back(candidat);
+            }
+        }
+        if (rcl.empty()) {
+            break;
+        }
+        std::uniform_int_distribution<size_t> dist(0, rcl.size() - 1);
+        size_t gen_rdm = dist(gen);
+
+        CandidatPourInsertion choisi = rcl[gen_rdm];
+        auto& seq_choisie = sol->v_v_Sequence_Id_Par_Jour[choisi.jour];
+        seq_choisie.insert(seq_choisie.begin() + choisi.pos, choisi.poi_id);
+        est_visite[choisi.poi_id] = true;
+        sol->i_valeur_fonction_objectif += instance->get_POI_Score(choisi.poi_id);
+        a_insere = true;
+    }
+    return a_insere;
+}
+
+bool swap_1_1(Solution* sol, Instance* instance, vector<bool>& est_visite) {
+    bool a_ameliore = false;
+    int nb_jours = instance->get_Nombre_Jour();
+    int nb_pois = instance->get_Nombre_POI();
+
+    for (int d = 0; d < nb_jours; d++) {
+        int h_dep, h_arr;
+        if (d == 0) {
+            h_dep = instance->get_Id_Hotel_depart();
+        }
+        else {
+            h_dep = sol->v_Id_Hotel_Intermedaire[d - 1];
+        }
+        if (d == instance->get_Nombre_Jour() - 1) {
+            h_arr = instance->get_Id_Hotel_Arrivee();
+        }
+        else {
+            h_arr = sol->v_Id_Hotel_Intermedaire[d];
+        }
+        vector<int>& seq = sol->v_v_Sequence_Id_Par_Jour[d];
+        float duree_actuelle = evaluer_jour(instance, d, h_dep, h_arr, seq);
+        if (duree_actuelle < 0.0f) {
+            continue;
+        }
+
+        for (size_t i = 0; i < seq.size(); i++) {
+            int poi_actuel = seq[i];
+            int score_actuel = instance->get_POI_Score(poi_actuel);
+
+            for (int p = 0; p < nb_pois; p++) {
+                if (est_visite[p]) {
+                    continue;
+                }
+                int score_p = instance->get_POI_Score(p);
+                if (score_p < score_actuel) {
+                    continue;
+                }
+                seq[i] = p;
+                float nouvelle_duree = evaluer_jour(instance, d, h_dep, h_arr, seq);
+                if (nouvelle_duree >= 0.0f && (score_p > score_actuel || nouvelle_duree < duree_actuelle - 1e-4f)) {
+                    est_visite[poi_actuel] = false;
+                    est_visite[p] = true;
+                    sol->i_valeur_fonction_objectif += (score_p - score_actuel);
+                    poi_actuel = p;
+                    score_actuel = score_p;
+                    duree_actuelle = nouvelle_duree;
+                    a_ameliore = true;
+                }
+                else {
+                    seq[i] = poi_actuel;
+                }
+            }
+        }
+
+    }
+    return a_ameliore;
+}
+
+void recherche_locale(Solution* sol, Instance* instance) {
+    int nb_jours = instance->get_Nombre_Jour();
+    int nb_pois = instance->get_Nombre_POI();
+
+    vector<bool> est_visite(nb_pois, false);
+    for (int d = 0; d < nb_jours; d++) {
+        for (int poi_id : sol->v_v_Sequence_Id_Par_Jour[d]) {
+            est_visite[poi_id] = true;
+        }
+    }
+    bool ameliore = true;
+    while (ameliore) {
+        ameliore = false;
+
+    }
+};
