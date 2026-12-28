@@ -203,6 +203,50 @@ void Two_optSwap(vector<int>& sequence_pois, int i, int j) {
     }
 }
 
+bool two_opt(Solution* sol, Instance* instance) {
+    bool a_ameliore = false;
+    int nb_jours = instance->get_Nombre_Jour();
+    
+    for (int d = 0; d < nb_jours; d++) {
+        int h_dep, h_arr;
+        if (d == 0) {
+            h_dep = instance->get_Id_Hotel_depart();
+        }
+        else {
+            h_dep = sol->v_Id_Hotel_Intermedaire[d - 1];
+        }
+        if (d == instance->get_Nombre_Jour() - 1) {
+            h_arr = instance->get_Id_Hotel_Arrivee();
+        }
+        else {
+            h_arr = sol->v_Id_Hotel_Intermedaire[d];
+        }
+        vector<int>& seq = sol->v_v_Sequence_Id_Par_Jour[d];
+        if (seq.size() < 2) {
+            continue;
+        }
+        float duree_actuelle = evaluer_jour(instance, d, h_dep, h_arr, seq);
+        if (duree_actuelle < 0.0f) {
+            continue;
+        }
+
+        for (size_t i = 0; i + 1 < seq.size(); i++) {
+            for (size_t j = i + 1; j < seq.size(); j++) {
+                Two_optSwap(seq, static_cast<int>(i), static_cast<int>(j));
+                float nouvelle_duree = evaluer_jour(instance, d, h_dep, h_arr, seq);
+                if (nouvelle_duree >= 0.0f && nouvelle_duree < duree_actuelle - 1e-4f) {
+                    duree_actuelle = nouvelle_duree;
+                    a_ameliore = true;
+                } else {
+                    Two_optSwap(seq, static_cast<int>(i), static_cast<int>(j));
+                }
+                
+            }
+        }
+    }
+    return a_ameliore;
+}
+
 bool insertion_gloutonne(Solution* sol, Instance* instance, vector<bool>& est_visite, float alpha, mt19937& gen) {
     bool a_insere = false;
     while (true) {
@@ -344,7 +388,7 @@ bool swap_1_1(Solution* sol, Instance* instance, vector<bool>& est_visite) {
     return a_ameliore;
 }
 
-void recherche_locale(Solution* sol, Instance* instance) {
+void recherche_locale(Solution* sol, Instance* instance, mt19937& gen) {
     int nb_jours = instance->get_Nombre_Jour();
     int nb_pois = instance->get_Nombre_POI();
 
@@ -358,5 +402,14 @@ void recherche_locale(Solution* sol, Instance* instance) {
     while (ameliore) {
         ameliore = false;
 
+        if (two_opt(sol, instance)) {
+            ameliore = true;
+        }
+        if (insertion_gloutonne(sol, instance, est_visite, 0.0f, gen)) {
+            ameliore = true;
+        }
+        if (swap_1_1(sol, instance, est_visite)) {
+            ameliore = true;
+        }
     }
-};
+}
