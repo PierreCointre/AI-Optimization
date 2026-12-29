@@ -290,7 +290,7 @@ bool insertion_gloutonne(Solution* sol, Instance* instance, vector<bool>& est_vi
         }
         vector<CandidatPourInsertion> rcl;
         for (const auto& candidat : candidats) {
-            if (candidat.interet >= seuil - 1e-4f) {
+            if (candidat.interet >= seuil - 1e-6f) {
                 rcl.push_back(candidat);
             }
         }
@@ -424,3 +424,76 @@ vector<vector<bool>> calculer_peut_finir(Instance* instance)
 
     return peut_finir;
 }
+
+Solution* construction_randomisee(Instance* instance,const vector<vector<bool>>& peut_finir,float alpha,mt19937& gen) {
+    // On initialise notre solution et ensuite on extrait des données utiles
+    Solution* sol = new Solution();
+
+    int nb_jours = instance->get_Nombre_Jour();
+    int nb_pois = instance->get_Nombre_POI();
+    int nb_hotels = instance->get_Nombre_Hotel();
+
+    int hotel_depart = instance->get_Id_Hotel_depart();
+
+    // On redimensionne les vecteurs de sol
+    sol->v_v_Sequence_Id_Par_Jour.resize(nb_jours);
+    sol->v_Date_Depart.assign(nb_jours, 0.0f);
+    if (nb_jours > 1) {
+        sol->v_Id_Hotel_Intermedaire.assign(nb_jours - 1, -1);
+    }
+    sol->i_valeur_fonction_objectif = 0;
+
+    int h_courant = hotel_depart;
+    bool chaine_valide = true;
+
+    // Dans cette boucle, on va récuperé les htoels candidats
+    for (int j = 0; j < nb_jours - 1; j++) {
+        float duree_j = instance->get_POI_Duree_Max_Voyage(j);
+        float duree_lendemain = instance->get_POI_Duree_Max_Voyage(j+1);
+
+        vector<pair<int, float>> candidats; //candidats : (hotel, potentiel)
+        float min_pot = numeric_limits<float>::infinity();
+        float max_pot = -min_pot;
+        
+        for (int h_suiv = 0; h_suiv < nb_hotels ; h_suiv++) {
+            if (peut_finir[j + 1][h_suiv] && instance->get_distance_Hotel_Hotel(h_courant, h_suiv) <= duree_j) {
+                float score_alentours = 0.0f;
+                for (int p = 0; p < nb_pois; p++) {
+                    if (instance->get_distance_Hotel_POI(h_suiv, p) <= duree_lendemain * 0.5f) {
+                        score_alentours += instance->get_POI_Score(p);
+                    }
+                }
+                float potentiel = score_alentours - 0.1f * instance->get_distance_Hotel_Hotel(h_courant, h_suiv);
+
+                candidats.push_back({h_suiv, potentiel});
+                if (potentiel < min_pot) {
+                    min_pot = potentiel; 
+                }
+                if (potentiel > max_pot) {
+                    max_pot = potentiel; 
+                }
+            }
+        }
+        if (candidats.empty()) {
+            chaine_valide = false;
+            break;
+        }
+        float seuil_RCL = max_pot - alpha*(max_pot-min_pot);
+        vector<int> RCL;
+        for (const auto& candidat : candidats) {
+            if (candidat.second >= seuil_RCL - 1e-6f) {
+                RCL.push_back(candidat.first);
+            }
+        }
+        uniform_int_distribution<size_t> dist(0, RCL.size() - 1);
+        int h_choisi = RCL[dist(gen)];
+        sol->v_Id_Hotel_Intermedaire[j] = h_choisi;
+        h_courant = h_choisi;
+    }
+    if (chaine_valide) {
+        vector<bool> est_visite(nb_pois, false);
+        insertion_gloutonne(sol, instance, est_visite, alpha, gen);
+    }
+    return sol;
+}
+
