@@ -497,3 +497,31 @@ Solution* construction_randomisee(Instance* instance,const vector<vector<bool>>&
     return sol;
 }
 
+Solution* Resoudre_GRASP(Instance* instance, double temps_limite_sec) {
+    auto debut = chrono::steady_clock::now();
+    auto peut_finir = calculer_peut_finir(instance);
+
+    mt19937 gen(67);
+    Solution* meilleure_sol = construction_randomisee(instance, peut_finir, 0.0f, gen);
+    recherche_locale(meilleure_sol, instance, gen);
+
+    vector<float> alphas = {0.1f, 0.25f, 0.4f};
+    uniform_int_distribution<size_t> dist_alpha(0, alphas.size() - 1);
+
+    while (true) {
+        double ecoule = chrono::duration<double>(chrono::steady_clock::now() - debut).count();
+        if (ecoule >= temps_limite_sec) {
+            break;
+        }
+        float alpha = alphas[dist_alpha(gen)];
+        Solution* candidate = construction_randomisee(instance, peut_finir, alpha, gen);
+        recherche_locale(candidate, instance, gen);
+        if (candidate->i_valeur_fonction_objectif > meilleure_sol->i_valeur_fonction_objectif) {
+            delete meilleure_sol;
+            meilleure_sol = candidate;
+        } else {
+            delete candidate;
+        }
+    }
+    return meilleure_sol;
+}
