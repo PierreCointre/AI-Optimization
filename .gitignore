@@ -4,3 +4,5 @@ x86/
 Debug/
 Release/
 *.user
+*.exe
+Data/sortie.txt
