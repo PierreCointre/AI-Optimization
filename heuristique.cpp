@@ -29,27 +29,7 @@ Solution* Resoudre_Heuristique(Instance* instance)
     }
     sol->i_valeur_fonction_objectif = 0;
 
-    //Précalcul des hotels
-    vector<vector<bool>> peut_finir(nb_jours, vector<bool>(nb_hotels, false));
-
-    float duree_max_dernier_jour = instance->get_POI_Duree_Max_Voyage(nb_jours - 1);
-    for (int h = 0; h < nb_hotels; h++) {
-        if (instance->get_distance_Hotel_Hotel(h, instance->get_Id_Hotel_Arrivee()) <= duree_max_dernier_jour) {
-            peut_finir[nb_jours - 1][h] = true;
-        }
-    }
-
-    for (int j = nb_jours - 2; j >= 0; j--) {
-        float duree_j = instance->get_POI_Duree_Max_Voyage(j);
-        for (int h = 0; h < nb_hotels; h++) {
-            for (int h_suiv = 0; h_suiv < nb_hotels; h_suiv++) {
-                if (peut_finir[j + 1][h_suiv] && instance->get_distance_Hotel_Hotel(h, h_suiv) <= duree_j) {
-                    peut_finir[j][h] = true;
-                    break;
-                }
-            }
-        }
-    }
+    vector<vector<bool>> peut_finir = calculer_peut_finir(instance);
 
     int h_courant = hotel_depart;
     for (int j = 0; j < nb_jours - 1; j++) {
@@ -412,4 +392,35 @@ void recherche_locale(Solution* sol, Instance* instance, mt19937& gen) {
             ameliore = true;
         }
     }
+}
+
+vector<vector<bool>> calculer_peut_finir(Instance* instance)
+{
+    int nb_jours = instance->get_Nombre_Jour();
+    int nb_hotels = instance->get_Nombre_Hotel();
+    int hotel_arrivee = instance->get_Id_Hotel_Arrivee();
+
+    //Précalcul des hotels
+    vector<vector<bool>> peut_finir(nb_jours, vector<bool>(nb_hotels, false));
+
+    float duree_max_dernier_jour = instance->get_POI_Duree_Max_Voyage(nb_jours - 1);
+    for (int h = 0; h < nb_hotels; h++) {
+        if (instance->get_distance_Hotel_Hotel(h, hotel_arrivee) <= duree_max_dernier_jour) {
+            peut_finir[nb_jours - 1][h] = true;
+        }
+    }
+
+    for (int j = nb_jours - 2; j >= 0; j--) {
+        float duree_j = instance->get_POI_Duree_Max_Voyage(j);
+        for (int h = 0; h < nb_hotels; h++) {
+            for (int h_suiv = 0; h_suiv < nb_hotels; h_suiv++) {
+                if (peut_finir[j + 1][h_suiv] && instance->get_distance_Hotel_Hotel(h, h_suiv) <= duree_j) {
+                    peut_finir[j][h] = true;
+                    break;
+                }
+            }
+        }
+    }
+
+    return peut_finir;
 }
