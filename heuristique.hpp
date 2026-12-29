@@ -23,4 +23,9 @@ bool two_opt(Solution* sol, Instance* instance);
 bool insertion_gloutonne(Solution* sol, Instance* instance, vector<bool>& est_visite, float alpha, mt19937& gen);
 bool swap_1_1(Solution* sol, Instance* instance, vector<bool>& est_visite);
 void recherche_locale(Solution* sol, Instance* instance, mt19937& gen);
+
+vector<vector<bool>> calculer_peut_finir(Instance* instance);
+
+Solution* construction_randomisee(Instance* instance,const vector<vector<bool>>& peut_finir,float alpha,mt19937& gen);
+
 #endif
