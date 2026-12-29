@@ -4,10 +4,10 @@
 #include "Instance.hpp"
 #include "Solution.hpp"
 #include <vector>
-#include <limits>
-#include <algorithm>
+#include <iostream>
 #include <random>
 #include <chrono>
+
 
 struct CandidatPourInsertion {
 	int poi_id;
@@ -25,7 +25,7 @@ bool insertion_gloutonne(Solution* sol, Instance* instance, vector<bool>& est_vi
 bool swap_1_1(Solution* sol, Instance* instance, vector<bool>& est_visite);
 void recherche_locale(Solution* sol, Instance* instance, mt19937& gen);
 vector<vector<bool>> calculer_peut_finir(Instance* instance);
-Solution* construction_randomisee(Instance* instance,const vector<vector<bool>>& peut_finir,float alpha,mt19937& gen);
+Solution* construction_randomisee(Instance* instance, const vector<vector<bool>>& peut_finir, float alpha_hotel, float alpha_poi, mt19937& gen);
 Solution* Resoudre_GRASP(Instance* instance, double temps_limite_sec);
 
 #endif

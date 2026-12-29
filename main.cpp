@@ -116,9 +116,8 @@ int main(int argc, const char * argv[])
     return 0;
 }
 
-int Resolution(Instance* instance)
-{
-    Solution* uneSolution = Resoudre_Heuristique(instance);
+int Resolution(Instance* instance) {
+    Solution* uneSolution = Resoudre_GRASP(instance, 60.0);
 
     uneSolution->Verification_Solution(instance);
 

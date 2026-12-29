@@ -425,7 +425,7 @@ vector<vector<bool>> calculer_peut_finir(Instance* instance)
     return peut_finir;
 }
 
-Solution* construction_randomisee(Instance* instance,const vector<vector<bool>>& peut_finir,float alpha,mt19937& gen) {
+Solution* construction_randomisee(Instance* instance, const vector<vector<bool>>& peut_finir, float alpha_hotel, float alpha_poi, mt19937& gen) {
     // On initialise notre solution et ensuite on extrait des données utiles
     Solution* sol = new Solution();
 
@@ -478,7 +478,7 @@ Solution* construction_randomisee(Instance* instance,const vector<vector<bool>>&
             chaine_valide = false;
             break;
         }
-        float seuil_RCL = max_pot - alpha*(max_pot-min_pot);
+        float seuil_RCL = max_pot - alpha_hotel * (max_pot - min_pot);
         vector<int> RCL;
         for (const auto& candidat : candidats) {
             if (candidat.second >= seuil_RCL - 1e-6f) {
@@ -492,7 +492,7 @@ Solution* construction_randomisee(Instance* instance,const vector<vector<bool>>&
     }
     if (chaine_valide) {
         vector<bool> est_visite(nb_pois, false);
-        insertion_gloutonne(sol, instance, est_visite, alpha, gen);
+        insertion_gloutonne(sol, instance, est_visite, alpha_poi, gen);
     }
     return sol;
 }
@@ -501,27 +501,37 @@ Solution* Resoudre_GRASP(Instance* instance, double temps_limite_sec) {
     auto debut = chrono::steady_clock::now();
     auto peut_finir = calculer_peut_finir(instance);
 
+
     mt19937 gen(67);
-    Solution* meilleure_sol = construction_randomisee(instance, peut_finir, 0.0f, gen);
+    Solution* meilleure_sol = construction_randomisee(instance, peut_finir, 0.0f, 0.0f, gen);
     recherche_locale(meilleure_sol, instance, gen);
 
-    vector<float> alphas = {0.1f, 0.25f, 0.4f};
-    uniform_int_distribution<size_t> dist_alpha(0, alphas.size() - 1);
+    vector<float> alphas_hotel = {0.25f, 0.5f, 0.8f, 1.0f};
+    vector<float> alphas_poi = {0.1f, 0.25f, 0.4f};
+    uniform_int_distribution<size_t> dist_alpha_hotel(0, alphas_hotel.size() - 1);
+    uniform_int_distribution<size_t> dist_alpha_poi(0, alphas_poi.size() - 1);
+
+    int nb_iter = 1;  
+    int iter_meilleure = 1;
 
     while (true) {
         double ecoule = chrono::duration<double>(chrono::steady_clock::now() - debut).count();
         if (ecoule >= temps_limite_sec) {
             break;
         }
-        float alpha = alphas[dist_alpha(gen)];
-        Solution* candidate = construction_randomisee(instance, peut_finir, alpha, gen);
+        float alpha_hotel = alphas_hotel[dist_alpha_hotel(gen)];
+        float alpha_poi = alphas_poi[dist_alpha_poi(gen)];
+        Solution* candidate = construction_randomisee(instance, peut_finir, alpha_hotel, alpha_poi, gen);
         recherche_locale(candidate, instance, gen);
+        nb_iter++;
         if (candidate->i_valeur_fonction_objectif > meilleure_sol->i_valeur_fonction_objectif) {
             delete meilleure_sol;
             meilleure_sol = candidate;
+            iter_meilleure = nb_iter;
         } else {
             delete candidate;
         }
     }
+    std::cout << "  -> Itérations GRASP : " << nb_iter << " (meilleure à #" << iter_meilleure << ")" << endl;
     return meilleure_sol;
 }
