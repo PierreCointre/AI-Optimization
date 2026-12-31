@@ -9,6 +9,7 @@
 #include "Instance.hpp"
 #include "Solution.hpp"
 #include "heuristique.hpp"
+#include "Ils.hpp"
 
 using namespace std;
 
@@ -81,7 +82,7 @@ int main(int argc, const char * argv[])
 
 int Resolution(Instance* instance)
 {
-    Solution* uneSolution = Resoudre_Heuristique(instance);
+    Solution* uneSolution = Resoudre_ILS(instance); // au lieu de Resoudre_Heuristique(instance)
 
     uneSolution->Verification_Solution(instance);
 
